@@ -35,7 +35,8 @@ public class AccountDaoTest extends AbstractDaoTest<Account, AccountDao> {
     test(
         () -> {
           dao.findByLoginId("loginId");
-          assertThat(getSQL()).isEqualTo("SELECT * FROM pj.account WHERE login_id = 'loginId'");
+          assertThat(getSQL())
+              .isEqualTo("SELECT * FROM pj.account WHERE login_id = 'loginId' LIMIT 1");
         });
   }
 }
