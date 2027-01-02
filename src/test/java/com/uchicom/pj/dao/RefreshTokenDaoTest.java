@@ -33,7 +33,8 @@ public class RefreshTokenDaoTest extends AbstractDaoTest<RefreshToken, RefreshTo
     test(
         () -> {
           dao.findByAccountId(1L);
-          assertThat(getSQL()).isEqualTo("SELECT * FROM pj.refresh_token WHERE account_id = 1");
+          assertThat(getSQL())
+              .isEqualTo("SELECT * FROM pj.refresh_token WHERE account_id = 1 LIMIT 1");
         });
   }
 
@@ -49,7 +50,7 @@ public class RefreshTokenDaoTest extends AbstractDaoTest<RefreshToken, RefreshTo
               .startsWith(
                   "SELECT * FROM pj.refresh_token WHERE token_hash = "
                       + tokenHash
-                      + " AND expire_datetime >= '2026-03-29 12:00:00' AND inactive_datetime IS NULL");
+                      + " AND expire_datetime >= '2026-03-29 12:00:00' AND inactive_datetime IS NULL LIMIT 1");
         });
   }
 }

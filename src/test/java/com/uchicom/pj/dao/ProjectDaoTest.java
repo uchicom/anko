@@ -46,7 +46,7 @@ public class ProjectDaoTest extends AbstractDaoTest<Project, ProjectDao> {
         () -> {
           dao.findByIdAndAccountId(1L, 2L);
           assertThat(getSQL())
-              .isEqualTo("SELECT * FROM pj.project WHERE id = 1 AND account_id = 2");
+              .isEqualTo("SELECT * FROM pj.project WHERE id = 1 AND account_id = 2 LIMIT 1");
         });
   }
 }
